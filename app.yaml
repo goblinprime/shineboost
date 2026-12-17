@@ -1,0 +1,13 @@
+runtime: nodejs20
+
+handlers:
+  # Serve static files from dist directory
+  - url: /(.*\.(js|css|ico|png|jpg|jpeg|gif|svg|woff|woff2|ttf|eot))
+    static_files: dist/\1
+    upload: dist/(.*\.(js|css|ico|png|jpg|jpeg|gif|svg|woff|woff2|ttf|eot))
+    expiration: 1y
+
+  # Serve index.html for all other routes (SPA routing)
+  - url: /.*
+    static_files: dist/index.html
+    upload: dist/index.html
